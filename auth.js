@@ -78,10 +78,9 @@ profileForm.addEventListener('submit', async e => {
         last_name: fields.last_name.value.trim(),
         device_using: fields.device_using.value,
         your_role: fields.your_role.value,
-        heard_from: fields.heard_from.value,
-        heard_other: fields.heard_from.value === 'Other' ? fields.heard_other.value.trim() : null
+        heard_from: fields.heard_from.value
     };
-    if (!row.first_name || !row.last_name || row.heard_other === '') {
+    if (!row.first_name || !row.last_name) {
         profileMsg.textContent = 'Please fill in every box.';
         return;
     }
