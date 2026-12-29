@@ -1968,6 +1968,16 @@
                         <option>Other</option>
                     </select>
                 </label>
+                <label>Your Role
+                    <select name="your_role" required>
+                        <option value="">Choose one</option>
+                        <option>Software Developer</option>
+                        <option>Designer</option>
+                        <option>Student</option>
+                        <option>Doctor</option>
+                        <option>Other</option>
+                    </select>
+                </label>
                 <label>Where did you hear about us?
                     <select name="heard_from" required>
                         <option value="">Choose one</option>
@@ -1978,7 +1988,6 @@
                         <option>Other</option>
                     </select>
                 </label>
-                <label id="profile-other" hidden>Please tell us <input name="heard_other" maxlength="100"></label>
                 <button type="submit" class="auth-btn solid" id="profile-save">Save</button>
             </form>
             <p class="auth-msg" id="profile-msg" role="status"></p>
