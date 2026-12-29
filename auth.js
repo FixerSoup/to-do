@@ -1,6 +1,6 @@
 // Paste your own values here (Supabase dashboard). Use the publishable key only, never a secret key.
-const SUPABASE_URL = 'https://gbckmnqgkaorldoedmss.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_jTEhgVL9iRA2CgsfV3pBrQ_VatlPneo';
+const SUPABASE_URL = 'YOUR_PROJECT_URL';
+const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
 
 const get = id => document.getElementById(id);
 const dialog = get('auth-dialog'), form = get('auth-form'), msg = get('auth-msg');
@@ -61,6 +61,12 @@ async function checkProfile(user) {
 }
 
 // "Please tell us" appears only for Other
+function toggleOther() {
+    const other = fields.heard_from.value === 'Other';
+    get('profile-other').hidden = !other;
+    fields.heard_other.required = other;
+}
+fields.heard_from.addEventListener('change', toggleOther);
 get('profile-close').addEventListener('click', () => profileDialog.close());
 ['wheel', 'touchstart', 'touchmove', 'keydown'].forEach(type =>
     profileDialog.addEventListener(type, e => e.stopPropagation(), { passive: true }));
@@ -72,11 +78,12 @@ profileForm.addEventListener('submit', async e => {
         user_id: userId,
         first_name: fields.first_name.value.trim(),
         last_name: fields.last_name.value.trim(),
-        device_using: fields.device_using.value.trim(),
-        your_role: fields.your_role.value.trim(),
+        device_using: fields.device_using.value,
+        your_role: fields.your_role.value,
         heard_from: fields.heard_from.value,
+        heard_other: fields.heard_from.value === 'Other' ? fields.heard_other.value.trim() : null
     };
-    if (!row.first_name || !row.last_name) {
+    if (!row.first_name || !row.last_name || row.heard_other === '') {
         profileMsg.textContent = 'Please fill in every box.';
         return;
     }
@@ -88,6 +95,7 @@ profileForm.addEventListener('submit', async e => {
     profileMsg.textContent = '';
     greet(row.first_name);
     profileDialog.close();
+    get('welcome-dialog').showModal();
 });
 // ===== NEW: profile form END =====
 
