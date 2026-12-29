@@ -64,8 +64,6 @@ async function checkProfile(user) {
 function toggleOther() {
     const heardIsOther = fields.heard_from.value === 'Other';
     get('profile-other').hidden = !heardIsOther;
-
-    fields.heard_other.required = heardIsOther;
 }
 fields.device_using.addEventListener('change', toggleOther);
 fields.heard_from.addEventListener('change', toggleOther);
@@ -82,16 +80,13 @@ profileForm.addEventListener('submit', async e => {
         last_name: fields.last_name.value.trim(),
         device_using: fields.device_using.value.trim(),
         heard_from: fields.heard_from.value,
-        heard_other: fields.heard_from.value === 'Other'
-            ? fields.heard_other.value.trim()
-            : null
     };
     if (
         !row.first_name ||
         !row.last_name ||
         !row.device_using ||
         !row.heard_from ||
-        (row.heard_from === 'Other' && !row.heard_other)
+        (row.heard_from === 'Other')
     ) {
         profileMsg.textContent = 'Please fill in every box.';
         return;
