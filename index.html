@@ -1247,6 +1247,9 @@
         }
 
         /* ===== NEW: welcome popup styles END ===== */
+        #profile-dialog label[hidden] {
+            display: none
+        }
     </style>
 </head>
 
@@ -2050,13 +2053,32 @@
     <!-- ===== NEW: profile form START ===== -->
     <dialog class="auth-dialog" id="profile-dialog" aria-labelledby="profile-title" data-lenis-prevent>
         <div class="auth-head">
-            <h2 id="profile-title">About you</h2>
+            <h2 id="profile-title">Please Tell Us About you</h2>
             <button type="button" class="auth-x" id="profile-close" aria-label="Close">&times;</button>
         </div>
         <div class="auth-body">
             <form id="profile-form">
                 <label>First name <input name="first_name" autocomplete="given-name" maxlength="50" required></label>
                 <label>Last name <input name="last_name" autocomplete="family-name" maxlength="50" required></label>
+                <label>Which Device You Are Using ?
+                    <select name="device_using" required>
+                        <option value="">Choose one</option>
+                        <option>Mobile 📱</option>
+                        <option>Laptop/Desktop 💻</option>
+                        <option>Ipad 📲 </option>
+                        <option>Other</option>
+                    </select>
+                </label>
+                <label>Your Role
+                    <select name="your_role" required>
+                        <option value="">Choose one</option>
+                        <option>Software Developer</option>
+                        <option>Designer</option>
+                        <option>Student</option>
+                        <option>Doctor</option>
+                        <option>Other</option>
+                    </select>
+                </label>
                 <label>Where did you hear about us?
                     <select name="heard_from" required>
                         <option value="">Choose one</option>
@@ -2083,7 +2105,7 @@
         </div>
         <div class="auth-body">
             <form id="feedback-form">
-                <label for="feedback-text">Describe your issue</label>
+                <label for="feedback-text">Provide Your Feedback</label>
                 <textarea id="feedback-text" name="message" rows="5" maxlength="2000" required></textarea>
                 <button type="submit" class="auth-btn solid" id="feedback-send">Send</button>
             </form>
