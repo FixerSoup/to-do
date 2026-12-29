@@ -62,13 +62,9 @@ async function checkProfile(user) {
 
 // "Please tell us" appears only for Other
 function toggleOther() {
-    const deviceIsOther = fields.device_using.value === 'Other';
     const heardIsOther = fields.heard_from.value === 'Other';
-
-    get('profile-device-other').hidden = !deviceIsOther;
     get('profile-other').hidden = !heardIsOther;
 
-    fields.device_other.required = deviceIsOther;
     fields.heard_other.required = heardIsOther;
 }
 fields.device_using.addEventListener('change', toggleOther);
@@ -85,9 +81,6 @@ profileForm.addEventListener('submit', async e => {
         first_name: fields.first_name.value.trim(),
         last_name: fields.last_name.value.trim(),
         device_using: fields.device_using.value.trim(),
-        device_other: fields.device_using.value === 'Other'
-            ? fields.device_other.value.trim()
-            : null,
         heard_from: fields.heard_from.value,
         heard_other: fields.heard_from.value === 'Other'
             ? fields.heard_other.value.trim()
@@ -97,7 +90,6 @@ profileForm.addEventListener('submit', async e => {
         !row.first_name ||
         !row.last_name ||
         !row.device_using ||
-        (row.device_using === 'Other' && !row.device_other) ||
         !row.heard_from ||
         (row.heard_from === 'Other' && !row.heard_other)
     ) {
