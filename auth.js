@@ -63,8 +63,6 @@ async function checkProfile(user) {
 // "Please tell us" appears only for Other
 function toggleOther() {
     const other = fields.heard_from.value === 'Other';
-    get('profile-other').hidden = !other;
-    fields.heard_other.required = other;
 }
 fields.heard_from.addEventListener('change', toggleOther);
 get('profile-close').addEventListener('click', () => profileDialog.close());
