@@ -1250,6 +1250,12 @@
         #profile-dialog label[hidden] {
             display: none
         }
+
+        .feedback-bar {
+            flex-direction: column;
+            align-items: center;
+            gap: 14px
+        }
     </style>
 </head>
 
@@ -1442,6 +1448,7 @@
 
         <!-- NEW: feedback button -->
         <footer class="feedback-bar">
+            <button type="button" class="auth-btn solid" id="product-open">Explore the product</button>
             <button type="button" class="auth-btn solid" id="feedback-open">Give feedback</button>
         </footer>
     </main>
@@ -2089,6 +2096,7 @@
                         <option>Other</option>
                     </select>
                 </label>
+                <label id="profile-other" hidden>Please tell us <input name="heard_other" maxlength="100"></label>
                 <button type="submit" class="auth-btn solid" id="profile-save">Save</button>
             </form>
             <p class="auth-msg" id="profile-msg" role="status"></p>

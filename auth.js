@@ -63,6 +63,8 @@ async function checkProfile(user) {
 // "Please tell us" appears only for Other
 function toggleOther() {
     const other = fields.heard_from.value === 'Other';
+    get('profile-other').hidden = !other;
+    fields.heard_other.required = other;
 }
 fields.heard_from.addEventListener('change', toggleOther);
 get('profile-close').addEventListener('click', () => profileDialog.close());
@@ -78,9 +80,10 @@ profileForm.addEventListener('submit', async e => {
         last_name: fields.last_name.value.trim(),
         device_using: fields.device_using.value,
         your_role: fields.your_role.value,
-        heard_from: fields.heard_from.value
+        heard_from: fields.heard_from.value,
+        heard_other: fields.heard_from.value === 'Other' ? fields.heard_other.value.trim() : null
     };
-    if (!row.first_name || !row.last_name) {
+    if (!row.first_name || !row.last_name || row.heard_other === '') {
         profileMsg.textContent = 'Please fill in every box.';
         return;
     }
@@ -130,6 +133,23 @@ feedbackForm.addEventListener('submit', async e => {
     feedbackMsg.textContent = 'Thank you! Your feedback was sent.';
 });
 // ===== NEW: feedback form END =====
+
+// ===== NEW: explore the product START =====
+// Put your product page address between the quotes, for example 'app.html'
+const PRODUCT_URL = '';
+
+get('product-open').addEventListener('click', async () => {
+    await ready;
+    const session = db && (await db.auth.getSession()).data.session;
+    if (!session) {
+        open('in');
+        msg.textContent = 'Please sign in or create an account to explore the product.';
+        return;
+    }
+    if (PRODUCT_URL) location.href = PRODUCT_URL;
+    else alert('The product page is coming soon.');
+});
+// ===== NEW: explore the product END =====
 
 const ready = (async () => {
     if (SUPABASE_URL.startsWith('YOUR_')) return;
