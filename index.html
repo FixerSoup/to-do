@@ -1120,6 +1120,35 @@
         }
 
         /* ===== NEW: profile form styles END ===== */
+        /* ===== NEW: feedback styles START ===== */
+        .feedback-bar {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            padding: 48px var(--pad);
+            background: var(--bg);
+            border-top: 1px solid var(--line)
+        }
+
+        #feedback-form textarea {
+            font: inherit;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            color: var(--text);
+            background: #000;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            resize: vertical
+        }
+
+        #feedback-form textarea:focus {
+            outline: 2px solid var(--accent)
+        }
+
+        /* ===== NEW: feedback styles END ===== */
     </style>
 </head>
 
@@ -1310,6 +1339,10 @@
             </div>
         </section>
 
+        <!-- NEW: feedback button -->
+        <footer class="feedback-bar">
+            <button type="button" class="auth-btn solid" id="feedback-open">Give feedback</button>
+        </footer>
     </main>
 
     <div class="custom-cursor" data-cursor-bubble="not-active" aria-hidden="true">
@@ -1943,6 +1976,23 @@
         </div>
     </dialog>
     <!-- ===== NEW: profile form END ===== -->
+
+    <!-- ===== NEW: feedback form START ===== -->
+    <dialog class="auth-dialog" id="feedback-dialog" aria-labelledby="feedback-title" data-lenis-prevent>
+        <div class="auth-head">
+            <h2 id="feedback-title">Feedback</h2>
+            <button type="button" class="auth-x" id="feedback-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="auth-body">
+            <form id="feedback-form">
+                <label for="feedback-text">Describe your issue</label>
+                <textarea id="feedback-text" name="message" rows="5" maxlength="2000" required></textarea>
+                <button type="submit" class="auth-btn solid" id="feedback-send">Send</button>
+            </form>
+            <p class="auth-msg" id="feedback-msg" role="status"></p>
+        </div>
+    </dialog>
+    <!-- ===== NEW: feedback form END ===== -->
 
     <script type="module" src="auth.js"></script>
 </body>

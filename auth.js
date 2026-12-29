@@ -1,6 +1,6 @@
 // Paste your own values here (Supabase dashboard). Use the publishable key only, never a secret key.
-const SUPABASE_URL = 'https://gbckmnqgkaorldoedmss.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_jTEhgVL9iRA2CgsfV3pBrQ_VatlPneo';
+const SUPABASE_URL = 'YOUR_PROJECT_URL';
+const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
 
 const get = id => document.getElementById(id);
 const dialog = get('auth-dialog'), form = get('auth-form'), msg = get('auth-msg');
@@ -95,6 +95,41 @@ profileForm.addEventListener('submit', async e => {
     profileDialog.close();
 });
 // ===== NEW: profile form END =====
+
+// ===== NEW: feedback form START =====
+const feedbackDialog = get('feedback-dialog'), feedbackForm = get('feedback-form');
+const feedbackMsg = get('feedback-msg');
+
+// only signed-in users can send feedback, which helps to limit spam
+get('feedback-open').addEventListener('click', async () => {
+    await ready;
+    const session = db && (await db.auth.getSession()).data.session;
+    if (!session) {
+        open('in');
+        msg.textContent = 'Please log in to give feedback.';
+        return;
+    }
+    feedbackMsg.textContent = '';
+    feedbackDialog.showModal();
+});
+get('feedback-close').addEventListener('click', () => feedbackDialog.close());
+['wheel', 'touchstart', 'touchmove', 'keydown'].forEach(type =>
+    feedbackDialog.addEventListener(type, e => e.stopPropagation(), { passive: true }));
+
+// saves the message to the "feedback" table
+feedbackForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const message = feedbackForm.elements.message.value.trim();
+    if (!message) { feedbackMsg.textContent = 'Please describe your issue.'; return; }
+    get('feedback-send').disabled = true;
+    feedbackMsg.textContent = 'Sending...';
+    const { error } = await db.from('feedback').insert({ message });
+    get('feedback-send').disabled = false;
+    if (error) { feedbackMsg.textContent = 'Could not send: ' + error.message; return; }
+    feedbackForm.reset();
+    feedbackMsg.textContent = 'Thank you! Your feedback was sent.';
+});
+// ===== NEW: feedback form END =====
 
 const ready = (async () => {
     if (SUPABASE_URL.startsWith('YOUR_')) return;
