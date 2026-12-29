@@ -61,12 +61,6 @@ async function checkProfile(user) {
 }
 
 // "Please tell us" appears only for Other
-function toggleOther() {
-    const other = fields.heard_from.value === 'Other';
-    get('profile-other').hidden = !other;
-    fields.heard_other.required = other;
-}
-fields.heard_from.addEventListener('change', toggleOther);
 get('profile-close').addEventListener('click', () => profileDialog.close());
 ['wheel', 'touchstart', 'touchmove', 'keydown'].forEach(type =>
     profileDialog.addEventListener(type, e => e.stopPropagation(), { passive: true }));
@@ -79,9 +73,8 @@ profileForm.addEventListener('submit', async e => {
         first_name: fields.first_name.value.trim(),
         last_name: fields.last_name.value.trim(),
         heard_from: fields.heard_from.value,
-        heard_other: fields.heard_from.value === 'Other' ? fields.heard_other.value.trim() : null
     };
-    if (!row.first_name || !row.last_name || row.heard_other === '') {
+    if (!row.first_name || !row.last_name) {
         profileMsg.textContent = 'Please fill in every box.';
         return;
     }
