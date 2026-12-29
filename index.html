@@ -1149,6 +1149,104 @@
         }
 
         /* ===== NEW: feedback styles END ===== */
+        /* ===== NEW: welcome popup styles START ===== */
+        #welcome-dialog {
+            text-align: center;
+            padding: 36px 24px;
+            overflow: hidden;
+            border-color: var(--accent)
+        }
+
+        #welcome-dialog[open] {
+            animation: welcome-pop .5s cubic-bezier(.2, 1.4, .4, 1)
+        }
+
+        #welcome-dialog h2 {
+            margin: 18px 0 6px;
+            font-size: 30px
+        }
+
+        #welcome-dialog p {
+            margin: 0 0 22px
+        }
+
+        .welcome-tick {
+            width: 84px;
+            height: 84px;
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .welcome-tick * {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            animation: welcome-draw .6s .25s ease-out forwards
+        }
+
+        .welcome-tick path {
+            animation-delay: .7s
+        }
+
+        #welcome-dialog i {
+            position: absolute;
+            top: 78px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            background: var(--accent);
+            pointer-events: none;
+            opacity: 0;
+            transform: rotate(var(--a));
+            animation: welcome-burst 1.1s .6s ease-out
+        }
+
+        #welcome-dialog i:nth-of-type(even) {
+            background: var(--text)
+        }
+
+        @keyframes welcome-pop {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(.8)
+            }
+        }
+
+        @keyframes welcome-draw {
+            to {
+                stroke-dashoffset: 0
+            }
+        }
+
+        @keyframes welcome-burst {
+            from {
+                opacity: 1;
+                transform: rotate(var(--a)) translateY(-30px)
+            }
+
+            to {
+                opacity: 0;
+                transform: rotate(var(--a)) translateY(-150px)
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            #welcome-dialog[open],
+            #welcome-dialog i {
+                animation: none
+            }
+
+            .welcome-tick * {
+                animation: none;
+                stroke-dashoffset: 0
+            }
+        }
+
+        /* ===== NEW: welcome popup styles END ===== */
     </style>
 </head>
 
@@ -1952,32 +2050,13 @@
     <!-- ===== NEW: profile form START ===== -->
     <dialog class="auth-dialog" id="profile-dialog" aria-labelledby="profile-title" data-lenis-prevent>
         <div class="auth-head">
-            <h2 id="profile-title">Please Tell Us About you</h2>
+            <h2 id="profile-title">About you</h2>
             <button type="button" class="auth-x" id="profile-close" aria-label="Close">&times;</button>
         </div>
         <div class="auth-body">
             <form id="profile-form">
                 <label>First name <input name="first_name" autocomplete="given-name" maxlength="50" required></label>
                 <label>Last name <input name="last_name" autocomplete="family-name" maxlength="50" required></label>
-                <label>Which Device You Are Using ?
-                    <select name="device_using" required>
-                        <option value="">Choose one</option>
-                        <option>Mobile 📱</option>
-                        <option>Laptop/Desktop 💻</option>
-                        <option>Ipad 📲 </option>
-                        <option>Other</option>
-                    </select>
-                </label>
-                <label>Your Role
-                    <select name="your_role" required>
-                        <option value="">Choose one</option>
-                        <option>Software Developer</option>
-                        <option>Designer</option>
-                        <option>Student</option>
-                        <option>Doctor</option>
-                        <option>Other</option>
-                    </select>
-                </label>
                 <label>Where did you hear about us?
                     <select name="heard_from" required>
                         <option value="">Choose one</option>
@@ -1988,6 +2067,7 @@
                         <option>Other</option>
                     </select>
                 </label>
+                <label id="profile-other" hidden>Please tell us <input name="heard_other" maxlength="100"></label>
                 <button type="submit" class="auth-btn solid" id="profile-save">Save</button>
             </form>
             <p class="auth-msg" id="profile-msg" role="status"></p>
@@ -2003,7 +2083,7 @@
         </div>
         <div class="auth-body">
             <form id="feedback-form">
-                <label for="feedback-text">Provide Your Feedback</label>
+                <label for="feedback-text">Describe your issue</label>
                 <textarea id="feedback-text" name="message" rows="5" maxlength="2000" required></textarea>
                 <button type="submit" class="auth-btn solid" id="feedback-send">Send</button>
             </form>
@@ -2011,6 +2091,22 @@
         </div>
     </dialog>
     <!-- ===== NEW: feedback form END ===== -->
+
+    <!-- ===== NEW: welcome popup START ===== -->
+    <dialog class="auth-dialog" id="welcome-dialog" aria-labelledby="welcome-title" data-lenis-prevent
+        onwheel="event.stopPropagation()" ontouchstart="event.stopPropagation()" ontouchmove="event.stopPropagation()">
+        <i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i
+            style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i
+            style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i>
+        <svg class="welcome-tick" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" pathLength="1" />
+            <path d="M20 33l8 8 17-18" pathLength="1" />
+        </svg>
+        <h2 id="welcome-title">Great!</h2>
+        <p>Start exploring.</p>
+        <form method="dialog"><button class="auth-btn solid">Let’s go</button></form>
+    </dialog>
+    <!-- ===== NEW: welcome popup END ===== -->
 
     <script type="module" src="auth.js"></script>
 </body>
