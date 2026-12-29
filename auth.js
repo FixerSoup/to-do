@@ -72,6 +72,8 @@ profileForm.addEventListener('submit', async e => {
         user_id: userId,
         first_name: fields.first_name.value.trim(),
         last_name: fields.last_name.value.trim(),
+        device_using: fields.device_using.value.trim(),
+        your_role: fields.your_role.value.trim(),
         heard_from: fields.heard_from.value,
     };
     if (!row.first_name || !row.last_name) {
