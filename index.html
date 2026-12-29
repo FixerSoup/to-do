@@ -889,38 +889,237 @@
                 animation: none
             }
         }
+
         /* ---------- auth ---------- */
-        .nav-right { display: flex; align-items: flex-start; gap: 18px }
-        .auth-actions { display: flex; gap: 8px; padding-top: 14px; align-items: center }
-        .auth-btn { font: inherit; font-size: var(--small); letter-spacing: .04em; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; white-space: nowrap; cursor: pointer }
-        .auth-btn:hover { border-color: var(--accent); color: var(--accent) }
-        .auth-btn.solid { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700 }
-        .auth-btn.solid:hover { color: var(--bg); filter: brightness(1.12) }
-        .auth-user { max-width: 18ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--small); color: var(--accent) }
-        .auth-btn[hidden], .auth-dialog [hidden] { display: none }
-        .auth-dialog { margin: auto; width: min(420px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; overscroll-behavior: contain; padding: 0; background: #000; color: var(--text); border: 1px solid var(--line); border-radius: 12px; font-size: 15px }
-        .auth-dialog::backdrop { background: rgba(0, 0, 0, .8) }
-        html:has(.auth-dialog[open]) { overflow: hidden }
-        .auth-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line) }
-        .auth-head h2 { font-size: 16px; margin: 0; text-transform: uppercase; letter-spacing: .06em }
-        .auth-x { font: inherit; font-size: 28px; line-height: 1; color: var(--text); background: none; border: 0; cursor: pointer }
-        .auth-body { padding: 20px }
-        .auth-dialog .auth-btn { font-size: 15px; padding: 14px; width: 100%; background: #000 }
-        .auth-dialog .auth-btn.solid { background: var(--accent); text-transform: uppercase }
-        .auth-oauth { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px }
-        .auth-oauth img { width: 24px; height: 24px }
-        .auth-oauth img.invert { filter: invert(1) }
-        .auth-or { display: flex; align-items: center; gap: 14px; margin: 20px 0; color: var(--dim) }
-        .auth-or::before, .auth-or::after { content: ""; flex: 1; border-top: 1px solid var(--line) }
-        .auth-dialog form { display: grid; gap: 10px }
-        .auth-dialog input { font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; padding: 14px; color: var(--text); background: #000; border: 1px solid var(--line); border-radius: 8px }
-        .auth-dialog input:focus { outline: 2px solid var(--accent) }
-        .auth-link { display: block; margin: 0 auto; font: inherit; color: var(--accent); background: none; border: 0; padding: 4px; cursor: pointer }
-        .auth-msg { min-height: 1.4em; margin: 10px 0; text-align: center; color: var(--accent) }
-        @media (max-width:990px) {
-            .auth-actions { position: absolute; top: 56px; right: var(--pad); padding: 0; gap: 6px }
-            .auth-btn { padding: 6px 9px }
+        .nav-right {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px
         }
+
+        .auth-actions {
+            display: flex;
+            gap: 8px;
+            padding-top: 14px;
+            align-items: center
+        }
+
+        .auth-btn {
+            font: inherit;
+            font-size: var(--small);
+            letter-spacing: .04em;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 8px 12px;
+            white-space: nowrap;
+            cursor: pointer
+        }
+
+        .auth-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        .auth-btn.solid {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+            font-weight: 700
+        }
+
+        .auth-btn.solid:hover {
+            color: var(--bg);
+            filter: brightness(1.12)
+        }
+
+        .auth-user {
+            max-width: 18ch;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: var(--small);
+            color: var(--accent)
+        }
+
+        .auth-btn[hidden],
+        .auth-dialog [hidden] {
+            display: none
+        }
+
+        .auth-dialog {
+            margin: auto;
+            width: min(420px, calc(100% - 32px));
+            max-height: calc(100% - 32px);
+            overflow: auto;
+            overscroll-behavior: contain;
+            padding: 0;
+            background: #000;
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            font-size: 15px
+        }
+
+        .auth-dialog::backdrop {
+            background: rgba(0, 0, 0, .8)
+        }
+
+        html:has(.auth-dialog[open]) {
+            overflow: hidden
+        }
+
+        .auth-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .auth-head h2 {
+            font-size: 16px;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: .06em
+        }
+
+        .auth-x {
+            font: inherit;
+            font-size: 28px;
+            line-height: 1;
+            color: var(--text);
+            background: none;
+            border: 0;
+            cursor: pointer
+        }
+
+        .auth-body {
+            padding: 20px
+        }
+
+        .auth-dialog .auth-btn {
+            font-size: 15px;
+            padding: 14px;
+            width: 100%;
+            background: #000
+        }
+
+        .auth-dialog .auth-btn.solid {
+            background: var(--accent);
+            text-transform: uppercase
+        }
+
+        .auth-oauth {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px
+        }
+
+        .auth-oauth img {
+            width: 24px;
+            height: 24px
+        }
+
+        .auth-oauth img.invert {
+            filter: invert(1)
+        }
+
+        .auth-or {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 20px 0;
+            color: var(--dim)
+        }
+
+        .auth-or::before,
+        .auth-or::after {
+            content: "";
+            flex: 1;
+            border-top: 1px solid var(--line)
+        }
+
+        .auth-dialog form {
+            display: grid;
+            gap: 10px
+        }
+
+        .auth-dialog input {
+            font: inherit;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            color: var(--text);
+            background: #000;
+            border: 1px solid var(--line);
+            border-radius: 8px
+        }
+
+        .auth-dialog input:focus {
+            outline: 2px solid var(--accent)
+        }
+
+        .auth-link {
+            display: block;
+            margin: 0 auto;
+            font: inherit;
+            color: var(--accent);
+            background: none;
+            border: 0;
+            padding: 4px;
+            cursor: pointer
+        }
+
+        .auth-msg {
+            min-height: 1.4em;
+            margin: 10px 0;
+            text-align: center;
+            color: var(--accent)
+        }
+
+        @media (max-width:990px) {
+            .auth-actions {
+                position: absolute;
+                top: 56px;
+                right: var(--pad);
+                padding: 0;
+                gap: 6px
+            }
+
+            .auth-btn {
+                padding: 6px 9px
+            }
+        }
+
+        /* ===== NEW: profile form styles START ===== */
+        #profile-dialog .auth-body,
+        #profile-dialog label {
+            display: grid;
+            gap: 6px
+        }
+
+        #profile-dialog select {
+            font: inherit;
+            font-size: 16px;
+            width: 100%;
+            padding: 14px;
+            color: var(--text);
+            background: #000;
+            border: 1px solid var(--line);
+            border-radius: 8px
+        }
+
+        #profile-dialog select:focus {
+            outline: 2px solid var(--accent)
+        }
+
+        /* ===== NEW: profile form styles END ===== */
     </style>
 </head>
 
@@ -972,10 +1171,10 @@
                 <span class="auth-user" id="auth-user" hidden></span>
                 <button type="button" class="auth-btn" id="auth-out" hidden>Sign out</button>
             </div>
-        <a href="#offer" class="explore" data-anchor-target="#offer" data-hover-scramble><span class="txt"
-                data-transition-scramble="0.03">Explore</span><svg class="ar">
-                <use href="#arrow-r" />
-            </svg></a>
+            <a href="#offer" class="explore" data-anchor-target="#offer" data-hover-scramble><span class="txt"
+                    data-transition-scramble="0.03">Explore</span><svg class="ar">
+                    <use href="#arrow-r" />
+                </svg></a>
         </div>
     </header>
 
@@ -1700,8 +1899,12 @@
             <button type="button" class="auth-x" id="auth-close" aria-label="Close">&times;</button>
         </div>
         <div class="auth-body">
-            <button type="button" class="auth-btn auth-oauth" data-provider="google"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/google/google-original.svg" alt="">Continue with Google</button>
-            <button type="button" class="auth-btn auth-oauth" data-provider="github"><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="">Continue with GitHub</button>
+            <button type="button" class="auth-btn auth-oauth" data-provider="google"><img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/google/google-original.svg"
+                    alt="">Continue with Google</button>
+            <button type="button" class="auth-btn auth-oauth" data-provider="github"><img class="invert"
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg"
+                    alt="">Continue with GitHub</button>
             <div class="auth-or">or</div>
             <form id="auth-form">
                 <label for="auth-input" id="auth-help"></label>
@@ -1712,6 +1915,34 @@
             <button type="button" class="auth-link" id="auth-switch"></button>
         </div>
     </dialog>
+
+    <!-- ===== NEW: profile form START ===== -->
+    <dialog class="auth-dialog" id="profile-dialog" aria-labelledby="profile-title" data-lenis-prevent>
+        <div class="auth-head">
+            <h2 id="profile-title">About you</h2>
+            <button type="button" class="auth-x" id="profile-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="auth-body">
+            <form id="profile-form">
+                <label>First name <input name="first_name" autocomplete="given-name" maxlength="50" required></label>
+                <label>Last name <input name="last_name" autocomplete="family-name" maxlength="50" required></label>
+                <label>Where did you hear about us?
+                    <select name="heard_from" required>
+                        <option value="">Choose one</option>
+                        <option>YouTube</option>
+                        <option>Google</option>
+                        <option>Social media</option>
+                        <option>Family or friends</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+                <label id="profile-other" hidden>Please tell us <input name="heard_other" maxlength="100"></label>
+                <button type="submit" class="auth-btn solid" id="profile-save">Save</button>
+            </form>
+            <p class="auth-msg" id="profile-msg" role="status"></p>
+        </div>
+    </dialog>
+    <!-- ===== NEW: profile form END ===== -->
 
     <script type="module" src="auth.js"></script>
 </body>

@@ -33,6 +33,69 @@ get('auth-close').addEventListener('click', () => dialog.close());
 ['wheel', 'touchstart', 'touchmove', 'keydown'].forEach(type =>
     dialog.addEventListener(type, e => e.stopPropagation(), { passive: true }));
 
+// ===== NEW: profile form START =====
+const profileDialog = get('profile-dialog'), profileForm = get('profile-form');
+const profileMsg = get('profile-msg'), fields = profileForm.elements;
+let userId = null, firstName = '';
+
+const greet = name => {
+    firstName = name;
+    get('auth-user').textContent = 'Hi, ' + name;
+    get('auth-user').title = name;
+};
+
+// shows the form only if this user has no saved row
+async function checkProfile(user) {
+    if (!user) {
+        userId = null; firstName = '';
+        profileForm.reset(); toggleOther(); profileDialog.close();
+        return;
+    }
+    if (user.id === userId) { if (firstName) greet(firstName); return; }
+    userId = user.id; firstName = '';
+    const { data, error } = await db.from('profiles').select('first_name').eq('user_id', user.id).maybeSingle();
+    if (userId !== user.id) return;
+    if (error) { userId = null; console.error('Profile check failed:', error.message); return; }
+    if (data) greet(data.first_name);
+    else if (!profileDialog.open) profileDialog.showModal();
+}
+
+// "Please tell us" appears only for Other
+function toggleOther() {
+    const other = fields.heard_from.value === 'Other';
+    get('profile-other').hidden = !other;
+    fields.heard_other.required = other;
+}
+fields.heard_from.addEventListener('change', toggleOther);
+get('profile-close').addEventListener('click', () => profileDialog.close());
+['wheel', 'touchstart', 'touchmove', 'keydown'].forEach(type =>
+    profileDialog.addEventListener(type, e => e.stopPropagation(), { passive: true }));
+
+// saves the answers to the "profiles" table
+profileForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const row = {
+        user_id: userId,
+        first_name: fields.first_name.value.trim(),
+        last_name: fields.last_name.value.trim(),
+        heard_from: fields.heard_from.value,
+        heard_other: fields.heard_from.value === 'Other' ? fields.heard_other.value.trim() : null
+    };
+    if (!row.first_name || !row.last_name || row.heard_other === '') {
+        profileMsg.textContent = 'Please fill in every box.';
+        return;
+    }
+    get('profile-save').disabled = true;
+    profileMsg.textContent = 'Saving...';
+    const { error } = await db.from('profiles').insert(row);
+    get('profile-save').disabled = false;
+    if (error) { profileMsg.textContent = 'Could not save: ' + error.message; return; }
+    profileMsg.textContent = '';
+    greet(row.first_name);
+    profileDialog.close();
+});
+// ===== NEW: profile form END =====
+
 const ready = (async () => {
     if (SUPABASE_URL.startsWith('YOUR_')) return;
     const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
@@ -41,10 +104,12 @@ const ready = (async () => {
         document.querySelectorAll('[data-auth]').forEach(b => b.hidden = !!session);
         get('auth-out').hidden = !session;
         const user = session?.user, info = user?.user_metadata || {};
-        const name = info.full_name || info.name || info.user_name || user?.email?.split('@')[0] || '';
+        const name = (user && firstName) || info.full_name || info.name || info.user_name || user?.email?.split('@')[0] || '';
         get('auth-user').textContent = name ? 'Hi, ' + name : '';
         get('auth-user').title = name;
         get('auth-user').hidden = !session;
+        // ===== NEW: check for saved details after login =====
+        setTimeout(() => checkProfile(user), 0);
         if (session && dialog.open) dialog.close();
     });
 })().catch(err => console.error('Supabase failed to load:', err));
@@ -73,7 +138,8 @@ form.addEventListener('submit', async e => {
     const value = input.value.trim();
     if (!email) {
         const sent = await run(() => db.auth.signInWithOtp({
-            email: value, options: { shouldCreateUser: mode === 'up', emailRedirectTo: home } }));
+            email: value, options: { shouldCreateUser: mode === 'up', emailRedirectTo: home }
+        }));
         if (!sent) return;
         email = value; msg.textContent = ''; showStep();
     } else if (await run(() => db.auth.verifyOtp({ email, token: value, type: 'email' }))) {
