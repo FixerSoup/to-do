@@ -1,6 +1,6 @@
 // Paste your own values here (Supabase dashboard). Use the publishable key only, never a secret key.
-const SUPABASE_URL = 'YOUR_PROJECT_URL';
-const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
+const SUPABASE_URL = 'https://gbckmnqgkaorldoedmss.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_jTEhgVL9iRA2CgsfV3pBrQ_VatlPneo';
 
 const get = id => document.getElementById(id);
 const dialog = get('auth-dialog'), form = get('auth-form'), msg = get('auth-msg');
