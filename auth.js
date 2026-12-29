@@ -1,6 +1,6 @@
 // Paste your own values here (Supabase dashboard). Use the publishable key only, never a secret key.
-const SUPABASE_URL = 'https://gbckmnqgkaorldoedmss.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_jTEhgVL9iRA2CgsfV3pBrQ_VatlPneo';
+const SUPABASE_URL = 'YOUR_PROJECT_URL';
+const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
 
 const get = id => document.getElementById(id);
 const dialog = get('auth-dialog'), form = get('auth-form'), msg = get('auth-msg');
@@ -62,10 +62,10 @@ async function checkProfile(user) {
 
 // "Please tell us" appears only for Other
 function toggleOther() {
-    const heardIsOther = fields.heard_from.value === 'Other';
-    get('profile-other').hidden = !heardIsOther;
+    const other = fields.heard_from.value === 'Other';
+    get('profile-other').hidden = !other;
+    fields.heard_other.required = other;
 }
-fields.device_using.addEventListener('change', toggleOther);
 fields.heard_from.addEventListener('change', toggleOther);
 get('profile-close').addEventListener('click', () => profileDialog.close());
 ['wheel', 'touchstart', 'touchmove', 'keydown'].forEach(type =>
@@ -78,18 +78,10 @@ profileForm.addEventListener('submit', async e => {
         user_id: userId,
         first_name: fields.first_name.value.trim(),
         last_name: fields.last_name.value.trim(),
-        device_using: fields.device_using.value.trim(),
-        your_role: fields.your_role.value.trim(),
         heard_from: fields.heard_from.value,
+        heard_other: fields.heard_from.value === 'Other' ? fields.heard_other.value.trim() : null
     };
-    if (
-        !row.first_name ||
-        !row.last_name ||
-        !row.device_using ||
-        !row.your_role ||
-        !row.heard_from ||
-        (row.heard_from === 'Other')
-    ) {
+    if (!row.first_name || !row.last_name || row.heard_other === '') {
         profileMsg.textContent = 'Please fill in every box.';
         return;
     }
@@ -190,9 +182,30 @@ form.addEventListener('submit', async e => {
     }
 });
 
+// ===== NEW: sign out deletes the profile row START =====
 get('auth-out').addEventListener('click', async () => {
-    const { error } = await db.auth.signOut();
-    if (error) { open('in'); msg.textContent = error.message; }
+    if (!confirm('Sign out and delete your profile details? You will have to fill in the form again.')) return;
+    const button = get('auth-out');
+    button.disabled = true;
+    button.textContent = 'Signing out...';
+    try {
+        const { data: { user }, error: userError } = await db.auth.getUser();
+        if (userError) throw userError;
+        const { error } = await db.from('profiles').delete().eq('user_id', user.id);
+        if (error) throw error;
+        // a blocked delete gives no error, so check that the row is really gone
+        const check = await db.from('profiles').select('user_id').eq('user_id', user.id);
+        if (check.error) throw check.error;
+        if (check.data.length) throw new Error('Your details were not deleted. Check the delete policy.');
+        const { error: outError } = await db.auth.signOut();
+        if (outError) throw outError;
+    } catch (err) {
+        alert('Sign out failed: ' + err.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Sign out';
+    }
 });
+// ===== NEW: sign out deletes the profile row END =====
 
 if (linkError) { open('in'); msg.textContent = linkError; }
